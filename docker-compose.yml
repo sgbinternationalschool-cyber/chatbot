@@ -1,0 +1,46 @@
+# Local testing environment for SGBS Admissions AI.
+# Usage: copy .env.example to .env, then:  docker compose up --build
+# Ports are bound to 127.0.0.1 only – nothing is exposed to your network.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sgbs
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:-change-me-superuser}
+      SGBS_OWNER_PASSWORD: ${SGBS_OWNER_PASSWORD:-change-me-owner}
+    volumes:
+      - sgbs_pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d sgbs"]
+      interval: 5s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # Inside Docker the database host is "db", not localhost
+      DATABASE_OWNER_URL: postgres://sgbs_owner:${SGBS_OWNER_PASSWORD:-change-me-owner}@db:5432/sgbs
+      DATABASE_APP_URL: postgres://sgbs_app:${APP_DB_PASSWORD}@db:5432/sgbs
+      DATABASE_BOT_READER_URL: postgres://sgbs_bot_reader:${BOT_DB_PASSWORD}@db:5432/sgbs
+      NODE_ENV: development
+      LOG_LEVEL: info
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:4000:4000"
+    volumes:
+      - sgbs_uploads:/app/apps/api/uploads
+
+volumes:
+  sgbs_pgdata:
+  sgbs_uploads:

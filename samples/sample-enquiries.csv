@@ -1,0 +1,9 @@
+Parent Name,Relation,Mobile No,Alternate Mobile,Email,Student Name,Date of Birth,Gender,Class Applying For,Academic Year,Enquiry Date,Source,Remarks
+Meera Iyer,Mother,9820000301,,meera.iyer@example.com,Aarav Iyer,12/04/2021,Male,Grade 1,2027-28,02/12/2026,Instagram,Interested in robotics
+Rohit Mehta,Father,9820000302,9820000312,rohit.mehta@example.com,Kiara Mehta,05/09/2023,Female,Junior KG,2027-28,03/12/2026,Walk-in,Wants campus visit
+Sana Khan,Mother,9820000303,,,Zayan Khan,22/01/2024,Male,Nursery,2027-28,03/12/2026,Referral,
+Vikram Rao,Father,98200003,,vikram@example,Ishaan Rao,15/15/2019,Male,Grade 3,2027-28,04/12/2026,Website,Row with errors (invalid mobile / email / date)
+Rajesh Sharma,Father,9820000101,,,Aarav Sharma,10/03/2020,Male,Grade 1,2027-28,04/12/2026,Phone,Same as an existing mock-ERP family (duplicate)
+Meera Iyer,Mother,9820000301,,meera.iyer@example.com,Aarav Iyer,12/04/2021,Male,Grade 1,2027-28,02/12/2026,Instagram,Repeated row in the same file (duplicate)
+Pooja Nair,Mother,9820000304,,pooja.nair@example.com,Advik Nair,30/11/2017,Male,Grade 4,2027-28,05/12/2026,Event,Sibling studies elsewhere
+,Father,9820000305,,,Riya Desai,01/06/2016,Female,Grade 5,2027-28,05/12/2026,Phone,Missing parent name (error)

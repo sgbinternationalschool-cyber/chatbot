@@ -1,0 +1,26 @@
+{
+  "name": "sgbs-admissions-ai",
+  "private": true,
+  "version": "0.5.0",
+  "description": "SGBS Admissions AI Counsellor – chatbot, admissions CRM and management dashboard",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w apps/api",
+    "dev:web": "npm run dev -w apps/web",
+    "build:web": "npm run build -w apps/web",
+    "start": "npm run build:web && npm run dev -w apps/api",
+    "migrate": "npm run migrate -w apps/api",
+    "seed": "npm run seed -w apps/api",
+    "test": "npm test -w apps/api",
+    "test:e2e": "bash scripts/e2e/run.sh",
+    "typecheck": "npm run typecheck -w apps/api && npx tsc --noEmit -p apps/web",
+    "test:report": "npm test; node scripts/make-test-report.mjs",
+    "ingest:prospectuses": "npm run ingest:prospectuses -w apps/api",
+    "make:sample-import": "node scripts/make-sample-import.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
